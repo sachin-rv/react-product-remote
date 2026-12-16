@@ -21,6 +21,15 @@ export default defineConfig({
       shared: {
         react: { singleton: true },
         'react-dom': { singleton: true },
+        'react-redux': {
+          singleton: true,
+        },
+        '@reduxjs/toolkit': {
+          singleton: true,
+        },
+        '@shop/shared-state': {
+          singleton: true,
+        },
       },
     }),
   ],

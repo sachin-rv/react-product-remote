@@ -11,9 +11,11 @@
   },
   "dependencies": {
     "@module-federation/vite": "^1.26.0",
+    "@shop/shared-state": "file:../shared-state/shop-shared-state-1.0.0.tgz",
     "@shop/shared-ui": "file:../shared-ui/shop-shared-ui-1.0.0.tgz",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-redux": "^9.3.1",
     "sass": "^1.109.0"
   },
   "devDependencies": {

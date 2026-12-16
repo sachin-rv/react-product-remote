@@ -1,6 +1,7 @@
 
-import React, { useEffect, useState } from 'react';
-
+import { useEffect, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { addToCart } from '@shop/shared-state';
 import {
   Button,
   Card,
@@ -11,11 +12,12 @@ import '@shop/shared-ui/style.css';
 import './ProductList.scss';
 
 import type { Product } from './types';
-import { addToCart } from './cart-storage';
 
 const API_URL = 'https://dummyjson.com/products';
 
 const ProductList = () => {
+  const dispatch = useDispatch();
+
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -48,7 +50,18 @@ const ProductList = () => {
   }, []);
 
   const handleAddToCart = (product: Product) => {
-    addToCart(product);
+    //addToCart(product);
+    dispatch(
+      addToCart({
+        id: product.id,
+        title: product.title,
+        description: product.description,
+        price: product.price,
+        rating: product.rating,
+        thumbnail: product.thumbnail,
+        quantity: 1,
+      })
+    );
   };
 
   if (loading) {
