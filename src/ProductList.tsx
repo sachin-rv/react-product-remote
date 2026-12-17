@@ -6,12 +6,12 @@ import {
   Card,
   Loader,
 } from '@shop/shared-ui';
+import { addCartItem } from '@shop/shared-contracts';
 
 import '@shop/shared-ui/style.css';
 import './ProductList.scss';
 
 import type { Product } from './types';
-import { addToCart } from './cart-storage';
 
 const API_URL = 'https://dummyjson.com/products';
 
@@ -48,7 +48,12 @@ const ProductList = () => {
   }, []);
 
   const handleAddToCart = (product: Product) => {
-    addToCart(product);
+    addCartItem({
+      item: {
+        ...product,
+        quantity: 1,
+      },
+    });
   };
 
   if (loading) {
