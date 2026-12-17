@@ -18,6 +18,12 @@ export default defineConfig({
         './Product': './src/ProductList.tsx',
       },
 
+      dts: {
+        generateTypes: {
+          tsConfigPath: './tsconfig.app.json',
+        },
+      },
+
       shared: {
         react: { singleton: true },
         'react-dom': { singleton: true },

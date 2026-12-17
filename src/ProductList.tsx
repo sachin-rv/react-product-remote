@@ -1,37 +1,43 @@
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import {
   Button,
   Card,
   Loader,
 } from '@shop/shared-ui';
+import { Provider, useDispatch } from 'react-redux';
 
 import '@shop/shared-ui/style.css';
 import './ProductList.scss';
 
 import type { Product } from './types';
-import { addToCart } from './cart-storage';
+
+import type { AppDispatch } from './store';
+import { store } from './store';
+import { addProductToCart } from './store/cart/cartActions';
+
+import { saveCart, getCart } from './services/cartStorage';
 
 const API_URL = 'https://dummyjson.com/products';
 
-const ProductList = () => {
+const ProductListContent = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+
+  const dispatch = useDispatch<AppDispatch>();
+
 
   useEffect(() => {
     const fetchProducts = async () => {
       try {
         const response = await fetch(API_URL);
-        console.log('Response:', response);
         if (!response.ok) {
           throw new Error('Unable to load products');
         }
 
         const data = await response.json();
-        console.log('Response:', data);
-
         setProducts(data.products);
       } catch (err) {
         setError(
@@ -48,7 +54,32 @@ const ProductList = () => {
   }, []);
 
   const handleAddToCart = (product: Product) => {
-    addToCart(product);
+   const cart = getCart();
+
+    const existingItem = cart.find(
+      item => item.id === product.id
+    );
+
+    const updatedCart = existingItem
+      ? cart.map(item =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        )
+      : [
+          ...cart,
+          {
+            ...product,
+            quantity: 1,
+          },
+        ];
+
+    dispatch(addProductToCart({
+      ...product,
+      quantity: 1,
+    }));
+
+    saveCart(updatedCart);
   };
 
   if (loading) {
@@ -121,5 +152,11 @@ const ProductList = () => {
     </section>
   );
 };
+
+const ProductList = () => (
+  <Provider store={store}>
+    <ProductListContent />
+  </Provider>
+);
 
 export default ProductList;
