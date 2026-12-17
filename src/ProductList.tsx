@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
 import {
   Button,
@@ -10,45 +10,32 @@ import {
 import '@shop/shared-ui/style.css';
 import './ProductList.scss';
 
-import type { Product } from './types';
-import { addToCart } from './cart-storage';
-
-const API_URL = 'https://dummyjson.com/products';
+import {
+  useAppDispatch,
+  useAppSelector
+} from "./store/hooks";
+import { getProducts } from "./store/productSlice";
+import { addCartItem } from "./shared/cart-storage";
 
 const ProductList = () => {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const dispatch = useAppDispatch();
 
+  // Read Redux state
+  const { products, loading, error } =
+    useAppSelector((state) => state.products);
+
+  // Fetch products when component loads
   useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const response = await fetch(API_URL);
-        console.log('Response:', response);
-        if (!response.ok) {
-          throw new Error('Unable to load products');
-        }
-
-        const data = await response.json();
-        console.log('Response:', data);
-
-        setProducts(data.products);
-      } catch (err) {
-        setError(
-          err instanceof Error
-            ? err.message
-            : 'Something went wrong'
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchProducts();
-  }, []);
-
-  const handleAddToCart = (product: Product) => {
-    addToCart(product);
+    dispatch(getProducts());
+  }, [dispatch]);
+  const handleAddToCart = (product: typeof products[number]) => {
+    addCartItem({
+      id: product.id,
+      title: product.title,
+      price: product.price,
+      thumbnail: product.thumbnail,
+      quantity: 1
+    });
   };
 
   if (loading) {
@@ -61,20 +48,16 @@ const ProductList = () => {
 
   return (
     <section className="product-page">
-
       <div className="product-page__heading">
         <h1>Our Products</h1>
         <p>Explore our latest collection</p>
       </div>
-
       <div className="product-grid">
-
         {products.map(product => (
           <Card
             key={product.id}
             className="product-card"
           >
-
             <div className="product-card__image">
               <img
                 src={product.thumbnail}
@@ -82,25 +65,18 @@ const ProductList = () => {
                 loading="lazy"
               />
             </div>
-
             <div className="product-card__content">
-
               <h3>{product.title}</h3>
-
               <p className="product-card__description">
                 {product.description}
               </p>
-
               <div className="product-card__rating">
                 ⭐ {product.rating}
               </div>
-
               <div className="product-card__footer">
-
                 <strong>
                   ${product.price.toFixed(2)}
                 </strong>
-
                 <Button
                   size="small"
                   variant="primary"
@@ -108,16 +84,11 @@ const ProductList = () => {
                 >
                   Add to Cart
                 </Button>
-
               </div>
-
             </div>
-
           </Card>
         ))}
-
       </div>
-
     </section>
   );
 };

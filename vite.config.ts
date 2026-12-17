@@ -15,7 +15,13 @@ export default defineConfig({
       filename: 'remoteEntry.js',
 
       exposes: {
-        './Product': './src/ProductList.tsx',
+        './Product': './src/ProductApp.tsx',
+      },
+
+      dts: {
+        generateTypes: {
+          tsConfigPath: './tsconfig.app.json',
+        },
       },
 
       shared: {

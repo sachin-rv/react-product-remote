@@ -1,10 +1,10 @@
 {
   "latestErrorEvent": {
     "code": "TYPE-001",
-    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"/Users/sachin/.nvm/versions/node/v26.13.1/bin/node /Users/sachin/Documents/Workspace/MFE-React/ReactMFEApplication/product/node_modules/typescript/bin/tsc --project /Users/sachin/Documents/Workspace/MFE-React/ReactMFEApplication/product/node_modules/.federation/tsconfig.1cc690cf33f302516dfe428711e5489a.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"/Users/sachin/.nvm/versions/node/v26.13.1/bin/node /Users/sachin/Documents/Workspace/MFE-React/ReactMFEApplication/product/node_modules/typescript/bin/tsc --project /Users/sachin/Documents/Workspace/MFE-React/ReactMFEApplication/product/node_modules/.federation/tsconfig.bfed5f9845271fc99fe83a493c313170.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
     "args": {
-      "cmd": "/Users/sachin/.nvm/versions/node/v26.13.1/bin/node /Users/sachin/Documents/Workspace/MFE-React/ReactMFEApplication/product/node_modules/typescript/bin/tsc --project /Users/sachin/Documents/Workspace/MFE-React/ReactMFEApplication/product/node_modules/.federation/tsconfig.1cc690cf33f302516dfe428711e5489a.json"
+      "cmd": "/Users/sachin/.nvm/versions/node/v26.13.1/bin/node /Users/sachin/Documents/Workspace/MFE-React/ReactMFEApplication/product/node_modules/typescript/bin/tsc --project /Users/sachin/Documents/Workspace/MFE-React/ReactMFEApplication/product/node_modules/.federation/tsconfig.bfed5f9845271fc99fe83a493c313170.json"
     },
-    "timestamp": 1797330457707
+    "timestamp": 1797529231339
   }
 }
